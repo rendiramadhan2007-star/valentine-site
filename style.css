@@ -1,0 +1,219 @@
+/* ===============================
+   RESET
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY
+================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8cdda, #f9d5e5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+/* ===============================
+   CONTAINER
+================================= */
+.container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px; /* jarak antar elemen diatur di sini */
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 500px;
+}
+
+/* ===============================
+   TITLE
+================================= */
+h1 {
+    font-size: 2.2em;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+/* ===============================
+   FOTO PASANGAN
+================================= */
+.photo-section {
+    margin: 0;
+}
+
+.love-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ff2e63;
+    box-shadow: 0 0 25px rgba(255, 0, 120, 0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.love-photo:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(255, 0, 120, 0.9);
+}
+
+/* ===============================
+   LOVE MESSAGE
+================================= */
+.love-message {
+    margin: 0;
+    font-size: 1.1em;
+    color: white;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.love-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===============================
+   BUTTON
+================================= */
+/* ===============================
+   BUTTON
+================================= */
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4da6, #ff1a8c);
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Hover */
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Tombol benar-benar hilang */
+button.hide {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    position: absolute;   /* 🔥 ini yang penting */
+}
+
+
+/* ===============================
+   DARK MODE
+================================= */
+body.dark-mode {
+    background: linear-gradient(135deg, #141E30, #243B55);
+}
+
+body.dark-mode .container {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 35px rgba(255, 0, 120, 0.25);
+}
+
+body.dark-mode button {
+    background: linear-gradient(45deg, #ff2e63, #ff0080);
+    box-shadow: 0 0 18px rgba(255, 0, 120, 0.5);
+}
+
+body.dark-mode button:hover {
+    transform: scale(1.08);
+}
+
+/* ===============================
+   STAR ANIMATION
+================================= */
+.star {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.7em;
+    }
+}
+
+.love-message {
+    font-size: 1.1em;
+    color: white;
+    text-align: center;
+    min-height: 24px; /* 🔥 penting supaya layout stabil */
+    margin: 0;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* ===============================
+   BACKGROUND ANIMATION
+================================= */
+#bgAnimation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    top: -30px; /* mulai di atas layar */
+    animation: fall linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
